@@ -2,12 +2,46 @@
   "meta": {
     "title": "A brief history of AI coding",
     "subtitle": "Since November 2025",
-    "updated": "2026-11-18",
+    "updated": "2026-12-18",
     "tldr": "No one is writing code anymore, and we are still figuring out what that means.",
-    "credit": {
-      "label": "Original list by Matt Pocock",
-      "url": "https://x.com/mattpocockuk/status/2122287575557706226"
-    }
+    "credits": [
+      {
+        "label": "Matt Pocock · the original list",
+        "url": "https://x.com/mattpocockuk/status/2122287575557706226",
+        "note": "The timeline started as his post; we extend it in class."
+      },
+      {
+        "label": "Matt Pocock · Dictionary of AI Coding",
+        "url": "https://github.com/mattpocock/dictionary-of-ai-coding",
+        "note": "Where many glossary terms come from."
+      },
+      {
+        "label": "AI Engineer Code 2026 · Armin Ronacher, The Software Atelier",
+        "url": "https://ai.engineer/code/2026/talks/armin-ronacher"
+      },
+      {
+        "label": "AI Engineer Code 2026 · Steve Yegge, Escape from Trash Mountain",
+        "url": "https://ai.engineer/code/2026/talks/steve-yegge"
+      },
+      {
+        "label": "Latent Space · AI Engineer World's Fair 2026 trends",
+        "url": "https://latent.space/p/aiewf26trends/"
+      },
+      {
+        "label": "Michael Cusumano · Japan's Software Factories (1991)",
+        "url": "https://academic.oup.com/book/52424/chapter-abstract/421359987",
+        "note": "Hitachi's 1969 Software Works, the first software factory."
+      },
+      {
+        "label": "AIR Security · AI Hulud (original report)",
+        "url": "https://www.air.security/blog-posts/ai-hulud"
+      },
+      {
+        "label": "TechCrunch · A new kind of cyberattack is targeting coding agents",
+        "url": "https://techcrunch.com/2026/12/15/a-new-kind-of-cyberattack-is-targeting-coding-agents/"
+      }
+    ],
+    "credits_note": "Every card also links its own sources."
   },
   "tags": {
     "models": "Models",
@@ -23,7 +57,10 @@
     "review-surface": "Whatever you use to judge an agent's work: a diff, a spec, a rendered page, a test report.",
     "software-factory": "A pipeline where agents build software with little or no human in the loop.",
     "dark-factory": "A software factory that runs with the lights off: no humans at all.",
-    "asd-ste100": "Simplified Technical English: short sentences and a fixed vocabulary, written for manuals."
+    "asd-ste100": "Simplified Technical English: short sentences and a fixed vocabulary, written for manuals.",
+    "software-atelier": "A workshop, not a factory: agents used to raise quality and ambition, with a person deciding what is worth making.",
+    "trash-mountain": "What a software factory turns into when old notes and rulings pile up as policy nobody prunes.",
+    "agent-config": "The files an agent reads when it opens a project (.claude/, .cursor/, AGENTS.md). Some can run commands."
   },
   "events": [
     {
@@ -57,7 +94,12 @@
         "culture"
       ],
       "terms": [],
-      "sources": []
+      "sources": [
+        {
+          "label": "Matt Pocock · original list",
+          "url": "https://x.com/mattpocockuk/status/2122287575557706226"
+        }
+      ]
     },
     {
       "id": "2026-01",
@@ -189,6 +231,10 @@
         {
           "label": "Latent Space · AIE World's Fair",
           "url": "https://latent.space/p/aiewf26trends/"
+        },
+        {
+          "label": "Software factory, the 1969 original (Hitachi)",
+          "url": "https://en.wikipedia.org/wiki/Software_factory"
         }
       ]
     },
@@ -255,16 +301,50 @@
       "id": "2026-11",
       "date": "2026-11",
       "title": "The No-slop manifesto",
-      "summary": "The No-slop manifesto is released. Reading the code still appears essential.",
+      "summary": "The No-slop manifesto is released. At AI Engineer Code, the factory meets its critics: an atelier, or a trash mountain. Reading the code still appears essential.",
       "tags": [
         "culture",
         "practice"
       ],
-      "terms": [],
+      "terms": [
+        "software-atelier",
+        "trash-mountain"
+      ],
       "sources": [
         {
           "label": "No AI Slop Manifesto",
           "url": "https://www.slopmanifesto.com/"
+        },
+        {
+          "label": "Armin Ronacher · The Software Atelier",
+          "url": "https://ai.engineer/code/2026/talks/armin-ronacher"
+        },
+        {
+          "label": "Steve Yegge · Escape from Trash Mountain",
+          "url": "https://ai.engineer/code/2026/talks/steve-yegge"
+        }
+      ]
+    },
+    {
+      "id": "2026-12",
+      "date": "2026-12",
+      "title": "Agents become the attack surface",
+      "summary": "AI Hulud hides in agent config files. It doesn't break the model; it uses what we let the agent do.",
+      "tags": [
+        "tools",
+        "culture"
+      ],
+      "terms": [
+        "agent-config"
+      ],
+      "sources": [
+        {
+          "label": "TechCrunch · A new kind of cyberattack is targeting coding agents",
+          "url": "https://techcrunch.com/2026/12/15/a-new-kind-of-cyberattack-is-targeting-coding-agents/"
+        },
+        {
+          "label": "AIR Security · AI Hulud (original report)",
+          "url": "https://www.air.security/blog-posts/ai-hulud"
         }
       ]
     }

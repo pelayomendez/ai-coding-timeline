@@ -26,10 +26,19 @@
       <h1 id="title"></h1>
       <p id="subtitle"></p>
       <p id="tldr" class="tldr"></p>
-      <p id="credit" class="credit"></p>
     </div>
-    <button id="view-toggle" type="button" aria-pressed="false">List view</button>
+    <div class="hud-actions">
+      <button id="credits-open" type="button" aria-haspopup="dialog">Credits</button>
+      <button id="view-toggle" type="button" aria-pressed="false">List view</button>
+    </div>
   </header>
+
+  <dialog id="credits" class="credits" aria-labelledby="credits-title">
+    <h2 id="credits-title">Credits</h2>
+    <ul id="credits-list"></ul>
+    <p id="credits-note" class="credits-note"></p>
+    <button id="credits-close" type="button">Close</button>
+  </dialog>
 
   <main id="list" class="list" hidden></main>
 

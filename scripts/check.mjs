@@ -9,6 +9,8 @@ const errors = [], warnings = [];
 
 for (const key of ['title', 'subtitle', 'updated', 'tldr']) if (!data.meta?.[key]) errors.push(`meta.${key} is missing`);
 
+for (const c of data.meta?.credits || []) if (!c.label || !c.url) errors.push('meta.credits: each credit needs a label and a url');
+
 const ids = new Set();
 let previous = '';
 for (const e of data.events) {

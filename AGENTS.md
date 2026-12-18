@@ -24,7 +24,7 @@ prototype with data, code and design kept apart.
 - `src/main.js` is the only file that reads both. Other `src/` files get what they need passed in.
 - Every new event: date order, past tense, one or two sentences, at least one tag and a source.
 - `node scripts/check.mjs` must exit 0 before a commit. Warnings are the to-do list.
-- Credit the original list (Matt Pocock) wherever the timeline is shown.
+- Credit the original list (Matt Pocock) first in the Credits dialog (`meta.credits`), wherever the timeline is shown.
 - With *reduce motion* on, no gliding and no moving lights.
 - Check changes in a browser over http, in both the 3D view and the list view.
 
