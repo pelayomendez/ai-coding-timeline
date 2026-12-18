@@ -33,11 +33,11 @@
         "note": "Hitachi's 1969 Software Works, the first software factory."
       },
       {
-        "label": "AIR Security · AI Hulud (original report)",
+        "label": "AIR Security · AI Hulud report",
         "url": "https://www.air.security/blog-posts/ai-hulud"
       },
       {
-        "label": "TechCrunch · A new kind of cyberattack is targeting coding agents",
+        "label": "TechCrunch · Attack on coding agents",
         "url": "https://techcrunch.com/2026/12/15/a-new-kind-of-cyberattack-is-targeting-coding-agents/"
       }
     ],
@@ -339,11 +339,11 @@
       ],
       "sources": [
         {
-          "label": "TechCrunch · A new kind of cyberattack is targeting coding agents",
+          "label": "TechCrunch · Attack on coding agents",
           "url": "https://techcrunch.com/2026/12/15/a-new-kind-of-cyberattack-is-targeting-coding-agents/"
         },
         {
-          "label": "AIR Security · AI Hulud (original report)",
+          "label": "AIR Security · AI Hulud report",
           "url": "https://www.air.security/blog-posts/ai-hulud"
         }
       ]
