@@ -32,6 +32,7 @@ Browsers block loading JSON from `file://`, so opening `index.html` directly won
 
 - Scroll, swipe, use the arrow keys (or `j` / `k`), or pick a month at the bottom.
 - `#2026-03` in the URL opens on that month; the URL follows you as you move.
+- **ES / EN** switches language. English is the default; `?lang=es` opens in Spanish and the choice is remembered.
 - **List view** shows the same cards as a plain, scrollable list. It is also the fallback without WebGL.
 - With *reduce motion* on, the camera jumps instead of gliding and the pulses stop.
 

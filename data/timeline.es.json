@@ -1,0 +1,116 @@
+{
+  "lang": "es",
+  "ui": {
+    "updated": "actualizado",
+    "listView": "Lista",
+    "view3d": "Vista 3D",
+    "credits": "Créditos",
+    "close": "Cerrar",
+    "readSource": "Lee la fuente",
+    "hint": "Haz scroll, usa las flechas o elige un mes",
+    "months": "Meses",
+    "langSwitch": "EN",
+    "langSwitchLabel": "View in English"
+  },
+  "meta": {
+    "title": "Breve historia de la programación con IA",
+    "subtitle": "Desde noviembre de 2025",
+    "tldr": "Ya nadie escribe código, y todavía estamos averiguando qué significa eso.",
+    "credits_note": "Cada tarjeta enlaza además sus propias fuentes.",
+    "credit_notes": {
+      "https://x.com/mattpocockuk/status/2122287575557706226": "La línea de tiempo empezó con su post; la ampliamos en clase.",
+      "https://github.com/mattpocock/dictionary-of-ai-coding": "De aquí salen muchos términos del glosario.",
+      "https://academic.oup.com/book/52424/chapter-abstract/421359987": "La Software Works de Hitachi, en 1969, la primera fábrica de software."
+    }
+  },
+  "tags": {
+    "models": "Modelos",
+    "practice": "Práctica",
+    "tools": "Herramientas",
+    "culture": "Cultura"
+  },
+  "terms": {
+    "ralph-loop": "Ralph loop",
+    "orchestration": "orquestación",
+    "cognitive-debt": "deuda cognitiva",
+    "skills": "skills",
+    "review-surface": "superficie de revisión",
+    "software-factory": "fábrica de software",
+    "dark-factory": "fábrica a oscuras",
+    "asd-ste100": "ASD-STE100",
+    "software-atelier": "atelier de software",
+    "trash-mountain": "montaña de basura",
+    "agent-config": "configuración del agente"
+  },
+  "glossary": {
+    "ralph-loop": "Lanzar el mismo prompt a un agente en bucle hasta que la tarea esté hecha. Fuerza bruta, a veces funciona.",
+    "orchestration": "Un agente reparte el trabajo, se lo pasa a otros y revisa lo que vuelve.",
+    "cognitive-debt": "Código de tu producto que nadie del equipo entiende, porque nadie lo escribió.",
+    "skills": "Instrucciones empaquetadas y compartibles que un agente carga para un tipo de tarea.",
+    "review-surface": "Lo que usas para juzgar el trabajo de un agente: un diff, una especificación, una página renderizada, un informe de tests.",
+    "software-factory": "Una cadena en la que los agentes construyen software con poca o ninguna persona en medio.",
+    "dark-factory": "Una fábrica de software con las luces apagadas: sin ninguna persona.",
+    "asd-ste100": "Inglés técnico simplificado: frases cortas y un vocabulario cerrado, pensado para manuales.",
+    "software-atelier": "Un taller, no una fábrica: agentes para ganar calidad y ambición, con una persona que decide qué merece la pena hacer.",
+    "trash-mountain": "En lo que se convierte una fábrica de software cuando las notas y decisiones viejas se acumulan como normas que nadie poda.",
+    "agent-config": "Los archivos que lee un agente al abrir un proyecto (.claude/, .cursor/, AGENTS.md). Algunos pueden ejecutar comandos."
+  },
+  "events": {
+    "2025-11": {
+      "title": "Opus 4.5, y nace OpenClaw",
+      "summary": "Sale Opus 4.5. Se construye OpenClaw."
+    },
+    "2025-12": {
+      "title": "Suficiente para el 95 %",
+      "summary": "La comunidad coincide en que los modelos ya pueden con el 95 % de las tareas de programación."
+    },
+    "2026-01": {
+      "title": "Ralph loops",
+      "summary": "Los Ralph loops se ponen de moda. Primeros intentos con bucles y orquestación."
+    },
+    "2026-02": {
+      "title": "Todos agotados",
+      "summary": "Demasiadas decisiones estratégicas. Empieza el miedo a la deuda cognitiva."
+    },
+    "2026-03": {
+      "title": "La explosión de las skills",
+      "summary": "La comunidad converge en procesos fáciles de compartir. Superpowers ya iba por delante."
+    },
+    "2026-04": {
+      "title": "Meses sin escribir código",
+      "summary": "La mayoría de los desarrolladores punteros lleva meses sin escribir una línea de código."
+    },
+    "2026-05": {
+      "title": "La eficacia irrazonable del HTML",
+      "summary": "Más interés en superficies de revisión más ricas."
+    },
+    "2026-06": {
+      "title": "Loop Engineering",
+      "summary": "«Loop Engineering» gana el premio al post más vago del año, señal de más hype alrededor del proceso."
+    },
+    "2026-07": {
+      "title": "Esta es mi fábrica de software",
+      "summary": "Cada charla de cada conferencia se convierte en «esta es mi fábrica de software»."
+    },
+    "2026-08": {
+      "title": "Opus 5 habla de forma incomprensible",
+      "summary": "El interés por ASD-STE100 toca techo."
+    },
+    "2026-09": {
+      "title": "Hilos gestores",
+      "summary": "Grok Bot se hace popular. Más interés en hilos «gestores» de larga duración que guardan el contexto y delegan trabajo."
+    },
+    "2026-10": {
+      "title": "¿Dónde está la velocidad?",
+      "summary": "Las mejoras de velocidad prometidas no han llegado. La fábrica a oscuras aún se ve lejos."
+    },
+    "2026-11": {
+      "title": "El manifiesto No-slop",
+      "summary": "Se publica el manifiesto No-slop. En AI Engineer Code, la fábrica se encuentra con sus críticos: un taller o una montaña de basura. Leer el código sigue pareciendo esencial."
+    },
+    "2026-12": {
+      "title": "Los agentes, nueva puerta de ataque",
+      "summary": "AI Hulud se esconde en los archivos de configuración de los agentes. No rompe el modelo: usa lo que le dejamos hacer al agente."
+    }
+  }
+}

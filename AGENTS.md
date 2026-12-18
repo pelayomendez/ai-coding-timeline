@@ -19,7 +19,7 @@ prototype with data, code and design kept apart.
 
 ## Rules
 
-- Content goes in `data/timeline.json` only. No colours, sizes or positions in `data/`.
+- Content goes in `data/` only: `timeline.json` (English, the default) and `timeline.es.json` (Spanish, by event id; sources and dates come from the English file). Every new event needs both. No colours, sizes or positions in `data/`.
 - Look goes in `design/` only. No titles, dates or text in `design/`.
 - `src/main.js` is the only file that reads both. Other `src/` files get what they need passed in.
 - Every new event: date order, past tense, one or two sentences, at least one tag and a source.

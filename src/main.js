@@ -4,22 +4,59 @@ import { renderCard, formatMonth } from './card.js';
 import { createWorld } from './world.js';
 
 const $ = (id) => document.getElementById(id);
+
+// Language: English by default; ?lang=es (or the last choice) switches to the Spanish file in data/.
+const params = new URLSearchParams(location.search);
+const lang = (params.get('lang') || localStorage.getItem('lang') || 'en') === 'es' ? 'es' : 'en';
+let ui = {};
+
+// Spanish overlays the English content by key; sources and dates always come from the base file.
+function withTranslation(base, es) {
+  const notes = es.meta?.credit_notes || {};
+  return {
+    ...base,
+    lang: 'es',
+    ui: { ...base.ui, ...es.ui },
+    meta: { ...base.meta, ...es.meta, credits: base.meta.credits.map((c) => ({ ...c, note: notes[c.url] ?? c.note })) },
+    tags: { ...base.tags, ...es.tags },
+    glossary: { ...base.glossary, ...es.glossary },
+    termLabels: es.terms || {},
+    events: base.events.map((e) => ({ ...e, ...(es.events?.[e.id] || {}) })),
+  };
+}
+
+function applyUi(strings, current) {
+  ui = strings;
+  document.documentElement.lang = current;
+  $('credits-open').textContent = ui.credits;
+  $('credits-title').textContent = ui.credits;
+  $('credits-close').textContent = ui.close;
+  $('view-toggle').textContent = ui.listView;
+  document.querySelector('.hint').textContent = ui.hint;
+  $('ticks').setAttribute('aria-label', ui.months);
+  const sw = $('lang-toggle');
+  sw.textContent = ui.langSwitch;
+  sw.setAttribute('aria-label', ui.langSwitchLabel);
+  sw.title = ui.langSwitchLabel;
+}
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 async function main() {
-  const [data, tokens] = await Promise.all([loadJSON('data/timeline.json'), loadJSON('design/tokens.json')]);
+  const [base, tokens] = await Promise.all([loadJSON('data/timeline.json'), loadJSON('design/tokens.json')]);
   applyTokens(tokens);
+  const data = lang === 'es' ? withTranslation(base, await loadJSON('data/timeline.es.json')) : { ...base, lang: 'en' };
+  applyUi(data.ui, data.lang);
 
   const { meta, events } = data;
   $('title').textContent = meta.title;
-  $('subtitle').textContent = `${meta.subtitle} · updated ${meta.updated}`;
+  $('subtitle').textContent = `${meta.subtitle} · ${data.ui.updated} ${meta.updated}`;
   $('tldr').textContent = meta.tldr;
   renderCredits(meta);
   document.title = meta.title;
 
   // Month ticks at the bottom.
   $('ticks').innerHTML = events.map((e) =>
-    `<a href="#${e.id}" style="--tag: var(--tag-${e.tags[0]})" title="${e.title}">${formatMonth(e.date)}</a>`).join('');
+    `<a href="#${e.id}" style="--tag: var(--tag-${e.tags[0]})" title="${e.title}">${formatMonth(e.date, data.lang)}</a>`).join('');
   const ticks = [...$('ticks').children];
 
   // The list view gets its own copy of the cards, so both views can live side by side.
@@ -44,7 +81,7 @@ async function main() {
     cards.forEach((c, j) => c.classList.toggle('is-active', i === j));
     ticks.forEach((t, j) => t.classList.toggle('is-active', i === j));
     history.replaceState(null, '', `#${events[i].id}`);
-    $('sr').textContent = `${formatMonth(events[i].date)}: ${events[i].title}`;
+    $('sr').textContent = `${formatMonth(events[i].date, data.lang)}: ${events[i].title}`;
   });
 
   // ---- Input: wheel, touch, keys, clicks. Wheel and touch glide, then snap to the nearest event. ----
@@ -115,7 +152,7 @@ const creditsOpen = () => $('credits').open;
 function setList(on) {
   document.body.classList.toggle('is-list', on);
   $('list').hidden = !on;
-  $('view-toggle').textContent = on ? '3D view' : 'List view';
+  $('view-toggle').textContent = on ? ui.view3d : ui.listView;
   $('view-toggle').setAttribute('aria-pressed', String(on));
 }
 
@@ -123,6 +160,13 @@ function hasWebGL() {
   try { return !!document.createElement('canvas').getContext('webgl2'); } catch { return false; }
 }
 
+$('lang-toggle').addEventListener('click', () => {
+  const next = lang === 'es' ? 'en' : 'es';
+  localStorage.setItem('lang', next);
+  const q = new URLSearchParams(location.search);
+  if (next === 'es') q.set('lang', 'es'); else q.delete('lang');
+  location.search = q.toString() ? `?${q}` : '';
+});
 $('credits-open').addEventListener('click', () => $('credits').showModal());
 $('credits-close').addEventListener('click', () => $('credits').close());
 $('credits').addEventListener('click', (e) => { if (e.target === $('credits')) $('credits').close(); });

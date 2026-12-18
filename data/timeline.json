@@ -348,5 +348,17 @@
         }
       ]
     }
-  ]
+  ],
+  "ui": {
+    "updated": "updated",
+    "listView": "List view",
+    "view3d": "3D view",
+    "credits": "Credits",
+    "close": "Close",
+    "readSource": "Read the source",
+    "hint": "Scroll, use the arrow keys or pick a month",
+    "months": "Months",
+    "langSwitch": "ES",
+    "langSwitchLabel": "Ver en castellano"
+  }
 }
